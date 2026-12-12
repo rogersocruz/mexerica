@@ -875,6 +875,10 @@ ACTION_OPS = [
        result=TEXT, needs=("zbarimg",), hint="Copia o conteúdo"),
     Op("act-zip-all", "ZIP", ACTIONS, frozenset(F.ANY), _pack("zip"),
        ext="zip", mode=ALL, needs=("bsdtar",), hint="Tudo num ZIP"),
+    # só pastas: renomeia no lugar (engine/rename.py, janela editors/rename)
+    Op("act-rename", "Renomear lote…", ACTIONS, frozenset({F.FOLDER}),
+       mode=EDITOR,
+       hint="Prefixo e sufixo no nome de todos os arquivos da pasta"),
 ]
 
 ALL_OPS: list[Op] = (IMAGE_CONVERT + VIDEO_CONVERT + SUBTITLE_CONVERT

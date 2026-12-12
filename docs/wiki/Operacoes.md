@@ -256,3 +256,9 @@ Ações de arquivo, sem conversão.
 | Na roda | O que faz | Detalhes | id | Precisa de |
 |---|---|---|---|---|
 | **LER QR** | Ler QR — Copia o conteúdo | mostra/copia texto | `img-qr` | `zbarimg` |
+
+### Pastas
+
+| Na roda | O que faz | Detalhes | id | Precisa de |
+|---|---|---|---|---|
+| **RENOMEAR LOTE** | Renomear lote — Prefixo e sufixo no nome de todos os arquivos da pasta | abre janela | `act-rename` | — |

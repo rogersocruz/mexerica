@@ -7,6 +7,22 @@ CORREÇÃO. Na Microsoft Store a mesma versão ganha um `.0` no fim
 (`0.2.0` → `0.2.0.0`). Como fazer um lançamento:
 [Desenvolvimento](docs/wiki/Desenvolvimento.md#versões).
 
+## [0.3.0] — não lançada
+
+### Novo
+
+- **Renomear lote (RENOMEAR LOTE):** na roda de ações (Shift + Ctrl), só
+  com pastas. A janela segue o formato `[prefixo] nome do arquivo
+  [sufixo].extensão`, com um divisor entre eles e o nome (ligado, `-` por
+  padrão): `praia.jpg` → `2026-praia-final.jpg`; `a.tar.gz` →
+  `2026-a-final.tar.gz`. A lista, com rolagem, mostra como cada arquivo vai
+  ficar, com o nome em negrito, e uma caixa por arquivo: todas vêm
+  marcadas, e o que for desmarcado fica com o nome que tem. Opções: manter os originais e criar cópias
+  renomeadas, e incluir os arquivos das subpastas (a lista mostra o caminho
+  `pasta/subpasta/`). Nunca sobrescreve: nome já ocupado ganha ` (2)`.
+  Arquivos ocultos e as próprias pastas ficam como estão. Ao renomear, a
+  notificação do fim traz **Desfazer**.
+
 ## [0.2.0] — 2026-11-26
 
 ### Novo

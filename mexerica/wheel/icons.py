@@ -212,8 +212,16 @@ def unlock(cr):
     _line(cr, (8, 10), (8, 12))
 
 
+def rename(cr):
+    _rrect(cr, 1.5, 4.5, 13, 7, 1.5)            # campo de texto
+    _line(cr, (4, 8), (7.5, 8))
+    _line(cr, (11, 2), (11, 14))                # cursor em I
+    _line(cr, (9.5, 2), (12.5, 2))
+    _line(cr, (9.5, 14), (12.5, 14))
+
+
 ICONS = {
-    "unlock": unlock,
+    "unlock": unlock, "rename": rename,
     "crop": crop, "compress": compress, "resize": resize, "tag": tag,
     "sliders": sliders, "image": image, "eye-off": eye_off,
     "rotate": rotate, "scissors": scissors, "qr": qr, "doc": doc,

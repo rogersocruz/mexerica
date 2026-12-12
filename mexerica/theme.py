@@ -152,6 +152,7 @@ LABELS_PT = {
     "act-copy-path": "COPIAR CAMINHO", "act-terminal": "TERMINAL",
     "act-copy-to": "COPIAR PARA", "act-move-to": "MOVER PARA",
     "act-float": "FLUTUAR", "act-zip-all": "ZIP",
+    "act-rename": "RENOMEAR LOTE",
     "extract": "EXTRAIR",
 }
 LABELS = {
@@ -177,7 +178,7 @@ LABELS = {
     # ações
     "act-copy-path": "COPY PATH", "act-terminal": "TERMINAL",
     "act-copy-to": "COPY TO", "act-move-to": "MOVE TO", "act-float": "FLOAT",
-    "act-zip-all": "ZIP",
+    "act-zip-all": "ZIP", "act-rename": "BATCH RENAME",
     # conversão (o resto já é o nome do formato)
     "extract": "EXTRACT",
 }
@@ -198,7 +199,7 @@ ICONS = {
     "strip-meta": "eye-off", "show-meta": "tag",
     "act-copy-path": "link", "act-terminal": "terminal",
     "act-copy-to": "copy", "act-move-to": "move", "act-float": "pin",
-    "act-zip-all": "archive",
+    "act-zip-all": "archive", "act-rename": "rename",
 }
 
 

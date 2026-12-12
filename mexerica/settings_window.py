@@ -40,7 +40,8 @@ SECTIONS = [(F.IMAGE, N_("Imagens")), (F.VECTOR, "SVG"), (F.VIDEO, N_("Vídeo"))
             (F.DOC_SHEET, N_("Planilhas")),
             (F.DOC_SLIDES, N_("Apresentações")),
             (F.TEXT, N_("Texto e Markdown")), (F.EBOOK, "E-book"),
-            (F.SUBTITLE, N_("Legendas")), (F.XOPP, "Xournal++")]
+            (F.SUBTITLE, N_("Legendas")), (F.XOPP, "Xournal++"),
+            (F.FOLDER, N_("Pastas"))]
 SIZES = [("small", N_("Pequena")), ("medium", N_("Média")),
          ("large", N_("Grande"))]
 LANGS = [("system", N_("Automático")), ("pt", "Português"),

@@ -18,6 +18,7 @@ from .media import TrimWindow, VideoSizeWindow
 from .pdf import (PdfMergeWindow, PdfPagesWindow, PdfSplitWindow,
                   PdfUnlockWindow)
 from .qr import QrWindow
+from .rename import RenameWindow
 
 log = logging.getLogger("mexerica")
 
@@ -26,7 +27,8 @@ _SINGLE = {"img-edit": ImageEditor, "img-crop": CropWindow,
            "aud-trim": TrimWindow, "pdf-pages": PdfPagesWindow,
            "pdf-cut": PdfSplitWindow}
 _BATCH = {"img-size": ImageSizeWindow, "vid-size": VideoSizeWindow,
-          "pdf-order": PdfMergeWindow, "pdf-unlock": PdfUnlockWindow}
+          "pdf-order": PdfMergeWindow, "pdf-unlock": PdfUnlockWindow,
+          "act-rename": RenameWindow}
 
 
 def open_editor(app, op: Op, paths: list[Path]):

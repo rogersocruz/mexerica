@@ -38,6 +38,7 @@ from . import theme as TH  # noqa: E402
 from .i18n import _, plural  # noqa: E402
 from .floating import FloatWindow  # noqa: E402
 from .engine import ACTIONS, CONVERT, TOOLS, options_for, run  # noqa: E402
+from .engine import rename  # noqa: E402
 from .engine import tools as T  # noqa: E402
 from .engine.ops import ACTION, EDITOR, TEXT, Op  # noqa: E402
 from .engine import BY_ID  # noqa: E402
@@ -450,6 +451,7 @@ class MexericaApp(Gtk.Application):
         self.pending_wheel = None            # mexerica wheel sem serviço
         self._last_wheel = (None, 0.0)
         self._job = 0
+        self._renamed: list[tuple[Path, Path]] = []   # para o Desfazer
         self._keep_windows: list[Gtk.Window] = []
         self._css = Gtk.CssProvider()
 
@@ -472,6 +474,7 @@ class MexericaApp(Gtk.Application):
         add("hide", None, self._act_hide)
         add("reveal", "as", lambda _a, p: self.reveal(p.unpack()))
         add("open-editor", "(sas)", self._act_open_editor)
+        add("undo-rename", None, lambda *_: self.undo_rename())
         add("open-file", "as", lambda _a, p: self.open_files(p.unpack()))
         add("open-log", None, lambda *_: self.open_files(
             [str(cache_dir() / "mexerica.log")]))
@@ -739,6 +742,69 @@ class MexericaApp(Gtk.Application):
                 self.notify("copy-move", _("Falhou"), errs[0][1][:200])
             return False
         GLib.idle_add(report)
+
+    # -- Renomear lote… (editors/rename.py) -------------------------------
+    def rename_files(self, op: Op, folders: list[Path], pairs,
+                     copy: bool = False) -> None:
+        def worker():
+            done, errs = (rename.copy if copy else rename.apply)(pairs)
+            GLib.idle_add(self._renamed_done, op, folders, done, errs, copy)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _renamed_done(self, op, folders, done, errs, copy=False) -> bool:
+        if errs:
+            log.warning("renomear lote: %d falharam (%s)", len(errs), errs[0])
+        if not done:
+            self._notify_errors("rename", op, errs)
+            return False
+        outs = [new for _old, new in done]
+        history.add(op.id, op.label, folders, outs)
+        if self.settings_window is not None:
+            self.settings_window.home.refresh_recent()
+        uris = [Gio.File.new_for_path(str(p)).get_uri() for p in outs[:100]]
+        body = _("em {folder}").format(folder=_short(folders[0])) \
+            if len(folders) == 1 else \
+            _("em {n} pastas").format(n=len(folders))
+        if errs:
+            body += " — " + _("{n} falharam").format(n=len(errs))
+        show = (_("Mostrar na pasta"), "app.reveal", uris)
+        if copy:                    # os originais ficaram: nada a desfazer
+            title = plural(len(done), "Cópia criada: 1 arquivo",
+                           "Cópias criadas: {n} arquivos")
+            buttons = [show]
+        else:
+            self._renamed = done
+            title = plural(len(done), "Renomeado: 1 arquivo",
+                           "Renomeados: {n} arquivos")
+            buttons = [(_("Desfazer"), "app.undo-rename", None), show]
+        self.notify("rename", title, body, buttons=buttons,
+                    default=("app.reveal", uris))
+        return False
+
+    def undo_rename(self) -> None:
+        done, self._renamed = self._renamed, []
+        if not done:
+            return
+
+        def worker():
+            back, errs = rename.undo(done)
+
+            def report():
+                if errs:
+                    log.warning("desfazer renomear: %d falharam (%s)",
+                                len(errs), errs[0])
+                if not back:
+                    self.notify("rename", _("Não deu para desfazer"),
+                                errs[0][1][:240])
+                    return False
+                title = plural(len(back), "Nome de volta: 1 arquivo",
+                               "Nomes de volta: {n} arquivos")
+                self.notify("rename", title,
+                            _("{n} falharam").format(n=len(errs))
+                            if errs else "")
+                return False
+            GLib.idle_add(report)
+        threading.Thread(target=worker, daemon=True).start()
 
     # -- integração com o desktop (mexerica/desktop/) ----------------------
     def open_terminal(self, folder: Path) -> None:

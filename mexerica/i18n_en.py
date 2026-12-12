@@ -1017,6 +1017,87 @@ EN: dict[str, str] = {
         '{pos} · {name} p.{page}',
     'Áudio':
         'Audio',
+    # Renomear lote… (prefixo e sufixo nos arquivos de uma pasta)
+    'Nenhum arquivo selecionado':
+        'No files selected',
+    '1 arquivo selecionado':
+        '1 file selected',
+    '{n} arquivos selecionados':
+        '{n} files selected',
+    'Desmarque para não renomear este arquivo':
+        "Uncheck to leave this file's name as it is",
+    'Renomear lote…':
+        'Batch rename…',
+    'Renomear lote':
+        'Batch rename',
+    'Prefixo e sufixo no nome de todos os arquivos da pasta':
+        'Prefix and suffix on the name of every file in the folder',
+    'prefixo':
+        'prefix',
+    'sufixo':
+        'suffix',
+    'nome do arquivo':
+        'file name',
+    'extensão':
+        'extension',
+    'Manter os arquivos originais e criar cópias renomeadas':
+        'Keep the original files and create renamed copies',
+    'Renomear subpastas':
+        'Rename subfolders',
+    'Inclui os arquivos das subpastas. As pastas continuam com o mesmo nome.':
+        'Includes the files in subfolders. The folders keep their names.',
+    'Divisor':
+        'Divider',
+    'Fica entre o prefixo e o nome e entre o nome e o sufixo.':
+        'Goes between the prefix and the name, and between the name and the suffix.',
+    'Criar cópias':
+        'Create copies',
+    '1 cópia vai ser criada':
+        '1 copy will be created',
+    '{n} cópias vão ser criadas':
+        '{n} copies will be created',
+    'Cópia criada: 1 arquivo':
+        'Copy created: 1 file',
+    'Cópias criadas: {n} arquivos':
+        'Copies created: {n} files',
+    'Pastas':
+        'Folders',
+    'Renomear':
+        'Rename',
+    '1 arquivo na pasta':
+        '1 file in the folder',
+    '{n} arquivos na pasta':
+        '{n} files in the folder',
+    'Nenhum arquivo na pasta':
+        'No files in the folder',
+    '1 arquivo vai ser renomeado':
+        '1 file will be renamed',
+    '{n} arquivos vão ser renomeados':
+        '{n} files will be renamed',
+    'e mais 1':
+        'and 1 more',
+    'Um nome de arquivo não pode ter: {chars}':
+        'A file name cannot contain: {chars}',
+    'caracteres de controle':
+        'control characters',
+    'Já existe: {name}':
+        'Already exists: {name}',
+    'Renomeado: 1 arquivo':
+        'Renamed: 1 file',
+    'Renomeados: {n} arquivos':
+        'Renamed: {n} files',
+    'em {folder}':
+        'in {folder}',
+    'em {n} pastas':
+        'in {n} folders',
+    'Desfazer':
+        'Undo',
+    'Não deu para desfazer':
+        "Couldn't undo",
+    'Nome de volta: 1 arquivo':
+        'Name restored: 1 file',
+    'Nomes de volta: {n} arquivos':
+        'Names restored: {n} files',
 }
 
 # Iguais nos dois idiomas (formatos, siglas, unidades, marcas).

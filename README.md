@@ -86,7 +86,7 @@ as janelas e as operações são as mesmas nos dois.
 |----------------------------|--------------------------------------------------------|
 | **Shift**                  | Converter (formatos de saída para aquele tipo)         |
 | **Shift + Alt**            | Ferramentas (editar, recortar, cortar, comprimir…)     |
-| **Shift + Ctrl**           | Ações (copiar caminho, terminal, copiar/mover, flutuar, ZIP) |
+| **Shift + Ctrl**           | Ações (copiar caminho, terminal, copiar/mover, flutuar, ZIP, renomear lote) |
 | Soltar no miolo ou fora    | Cancela                                                |
 | Soltar o Shift             | A roda some e o arraste segue normal                   |
 | **Esc**                    | Cancela o arraste inteiro (comportamento do sistema)   |
@@ -172,7 +172,8 @@ Continuam disponíveis em `mexerica run`. `mexerica run img-crop foto.jpg`
 abre a janela pelo serviço que já está rodando.
 
 **Ações (Shift + Ctrl):** copiar caminho, abrir terminal na pasta, copiar
-para…, mover para…, **flutuar** e ZIP de tudo. Flutuar guarda os arquivos
+para…, mover para…, **flutuar**, ZIP de tudo e, em pastas, **renomear lote**
+(prefixo e sufixo no nome de todos os arquivos, com prévia e Desfazer). Flutuar guarda os arquivos
 numa bolha redonda sempre visível, com o ícone que o sistema mostra para o
 arquivo (miniatura, ou o ícone do programa), o nome embaixo, o × às 3
 horas e o botão de arrastar às 9; arrastar a bolha leva os arquivos,
